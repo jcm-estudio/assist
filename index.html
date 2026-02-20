@@ -1,0 +1,2601 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0a0a0a">
+    <title>JCM Site Companion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="icon"
+        href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 5554.48 6051.74"><path fill="%23fb923c" d="M30.87 6051.74l3108.23 0 0 -6051.75 -3108.23 1708.48 -30.88 30.87 30.88 4312.4zm1099 -311.8l0 -3035 -873.01 504.04 2.91 -262.44 868.02 -501.16 1694.15 978.12 1.05 2316.44 -1693.12 0z"/><path fill="%23fb923c" d="M5533.44 6051.74l-2118.01 0 0 -4123.8 2118.01 1164.2 21.04 21.03 -21.04 2938.57zm-748.88 -212.47l0 -2068.11 594.88 343.46 -1.98 -178.83 -591.49 -341.5 -1154.43 666.51 -0.71 1578.47 1153.73 0z"/></svg>'>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker registered!', reg))
+                    .catch(err => console.log('Service Worker registration failed:', err));
+            });
+        }
+    </script>
+    <style>
+        /* --- JCM PREMIUM DARK THEME V6 - RESPONSIVE --- */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+        :root {
+            --bg-app: #0a0a0a;
+            --bg-panel: #1a1a1a;
+            --primary: #fb923c;
+            --primary-glow: rgba(251, 146, 60, 0.2);
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border: #333333;
+            --danger: #ef4444;
+            --success: #10b981;
+            --font-main: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --sidebar-width: 250px;
+        }
+
+        /* RESET */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* --- APP LAYOUT (MOBILE FIRST) --- */
+        #app-layout {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- NAVIGATION --- */
+        #main-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            /* Mobile Height */
+            background: rgba(26, 26, 26, 0.95);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .nav-btn {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: 0.3s;
+            padding: 8px;
+        }
+
+        .nav-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke-width: 2;
+            fill: none;
+            stroke: currentColor;
+        }
+
+        .nav-btn span {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        /* Desktop text hidden on mobile if too small, but keeping it per request */
+
+        .nav-btn.active {
+            color: var(--primary);
+        }
+
+        .nav-btn.active svg {
+            fill: rgba(251, 146, 60, 0.1);
+        }
+
+        /* --- MAIN CONTENT --- */
+        #main-content {
+            flex: 1;
+            padding-bottom: 90px;
+            /* Space for bottom nav */
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 20px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .view-container {
+            padding: 20px;
+            animation: fadeIn 0.3s ease-out;
+            max-width: 1200px;
+            /* Limit width on huge screens */
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- COMPONENTS --- */
+        .card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .section-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            /* Mobile: 2 cols */
+            gap: 16px;
+        }
+
+        .dash-item {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+        }
+
+        .dash-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .dash-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .dash-item h3 {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .dash-item p {
+            margin: 4px 0 0;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* --- CHAT --- */
+        .chat-layout {
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 160px);
+            /* Fill space */
+            max-width: 1000px;
+            /* Limit width */
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .chat-history {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding-bottom: 80px;
+            /* Space for input */
+        }
+
+        .msg {
+            max-width: 85%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .msg-ai {
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .msg-user {
+            background: var(--primary);
+            color: #000;
+            font-weight: 500;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 12px var(--primary-glow);
+        }
+
+        .chat-input-area {
+            position: absolute;
+            bottom: 10px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            gap: 10px;
+            z-index: 100;
+            padding: 0 10px;
+        }
+
+        .input-capsule {
+            flex: 1;
+            background: var(--bg-panel);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 6px 6px 6px 20px;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: all 0.2s;
+        }
+
+        .input-capsule:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-glow);
+        }
+
+        #chat-input {
+            flex: 1;
+            background: transparent !important;
+            border: none !important;
+            color: white !important;
+            font-family: var(--font-main);
+            font-size: 1rem;
+            outline: none !important;
+            min-width: 0;
+        }
+
+        .btn-action {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        #btn-send {
+            background: var(--primary);
+            color: #000;
+        }
+
+        #btn-mic {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        #btn-mic.listening {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+            }
+
+            70% {
+                box-shadow: 0 0 0 10px rgba(239, 68, 68, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+            }
+        }
+
+        .btn-del {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-left: 16px;
+        }
+
+        .btn-del:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .contract-input-group label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contract-input-group input {
+            width: 100%;
+            background: var(--bg-app);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px;
+            color: var(--text-main);
+            font-size: 1.5rem;
+            font-family: var(--font-mono);
+            font-weight: 700;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .contract-input-group input:focus {
+            border-color: var(--primary);
+        }
+
+
+        /* --- TIMELINE --- */
+        .timeline-item {
+            border-left: 3px solid var(--primary);
+            background: var(--bg-panel);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .task-done {
+            opacity: 0.5;
+            border-left-color: var(--success);
+            text-decoration: line-through;
+        }
+
+        .task-late {
+            border-left-color: var(--danger);
+        }
+
+        /* --- DESKTOP / TABLET (SIDEBAR LAYOUT) --- */
+
+        @media (min-width: 768px) {
+            #app-layout {
+                flex-direction: row;
+                /* Sidebar Left, Content Right */
+            }
+
+            #main-nav {
+                position: sticky;
+                top: 0;
+                height: 100vh;
+                width: var(--sidebar-width);
+                border-top: none;
+                border-right: 1px solid var(--border);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 20px 0;
+                background: var(--bg-panel);
+                /* Darker panel for sidebar */
+            }
+
+            .nav-inner {
+                flex-direction: column;
+                gap: 10px;
+                padding: 20px 10px;
+                width: 100%;
+            }
+
+            .nav-btn {
+                flex-direction: row;
+                width: 100%;
+                padding: 12px 20px;
+                gap: 15px;
+                border-radius: 12px;
+            }
+
+            .nav-btn:hover {
+                background: rgba(255, 255, 255, 0.03);
+            }
+
+            .nav-btn.active {
+                background: rgba(251, 146, 60, 0.1);
+            }
+
+            .nav-btn span {
+                font-size: 0.95rem;
+                /* Bigger text on Desktop */
+            }
+
+            /* Main Content Adjustments */
+            #main-content {
+                padding-bottom: 20px;
+                width: calc(100% - var(--sidebar-width));
+            }
+
+            /* Dashboard Grid */
+            .dash-grid {
+                grid-template-columns: repeat(4, 1fr);
+                /* 4 Cols */
+            }
+
+            /* Chat Adjustments */
+            .chat-layout {
+                height: calc(100vh - 120px);
+            }
+
+            .input-capsule {
+                padding: 8px 10px 8px 25px;
+            }
+        }
+
+        /* === NUEVOS ESTILOS DEL HEADER CORPORATIVO === */
+        #main-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            /* Ocupar todo el ancho */
+            height: 80px;
+            /* Altura fija */
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #2a2a2a;
+            z-index: 9999;
+            /* Siempre encima */
+            box-sizing: border-box;
+        }
+
+        .header-inner {
+            max-width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0 25px;
+            /* Separacion de los bordes laterales */
+            display: flex;
+            justify-content: space-between;
+            /* CLAVE: Empuja logo a izq y boton a der */
+            align-items: center;
+            width: 100%;
+        }
+
+        /* LOGO COMPLETO */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .brand-icon {
+            height: 38px;
+            width: auto;
+        }
+
+        .brand-text-col {
+            display: flex;
+            flex-direction: column;
+            line-height: 1;
+        }
+
+        .brand-title {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-title span {
+            font-weight: 300;
+            color: #9ca3af;
+        }
+
+        .brand-tagline {
+            color: #fb923c;
+            /* Naranja JCM */
+            font-size: 10px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        /* BOTON EXPORTAR (ESTILO CTA) */
+        .btn-export-solid {
+            background-color: #fb923c;
+            color: #0a0a0a;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-export-solid:hover {
+            background-color: #f97316;
+            transform: translateY(-1px);
+            box-shadow: 0 6px 10px rgba(251, 146, 60, 0.3);
+        }
+
+        /* Ajuste global para bajar el contenido */
+        #app-layout,
+        #view-home,
+        .view-section {
+            padding-top: 100px !important;
+            /* 80px de header + 20px de aire */
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
+
+        /* Asegurar que el sidebar en PC tambien respete el header si es necesario */
+        /* === INICIO BLOQUE CSS ESCRITORIO CORREGIDO === */
+        @media (min-width: 768px) {
+
+            body,
+            html {
+                overflow: hidden;
+                height: 100%;
+                background-color: #0a0a0a;
+            }
+
+            #app-layout {
+                display: flex !important;
+                flex-direction: row !important;
+                /* Barra a la izquierda, contenido derecha */
+                height: 100vh !important;
+                padding-top: 80px !important;
+                /* Respetar Header */
+                width: 100% !important;
+                max-width: none !important;
+            }
+
+            #main-nav {
+                position: relative !important;
+                width: 260px !important;
+                height: 100% !important;
+                flex-direction: column !important;
+                justify-content: flex-start !important;
+                border-right: 1px solid #333 !important;
+                border-top: none !important;
+                padding-top: 20px !important;
+                background: #0a0a0a !important;
+            }
+
+            #main-content {
+                flex: 1 !important;
+                /* Ocupar todo el espacio restante */
+                height: 100% !important;
+                overflow-y: auto !important;
+                padding: 0 !important;
+                width: auto !important;
+                max-width: none !important;
+                /* CRITICO: Eliminar limites de ancho */
+            }
+
+            /* Ajuste del Chat para que ocupe pantalla completa en el hueco derecho */
+            #view-chat {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                max-width: 100%;
+                /* FULL WIDTH */
+                margin: 0;
+                padding: 20px;
+            }
+
+            .chat-messages {
+                flex-grow: 1;
+                overflow-y: auto;
+            }
+        }
+
+        /* === FIN BLOQUE CSS ESCRITORIO === */
+
+        /* === PERSONAL MODULE CSS === */
+        .worker-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .worker-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+
+        .worker-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .worker-rate {
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .days-grid {
+            display: flex;
+            gap: 5px;
+            justify-content: space-between;
+        }
+
+        .day-check {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .day-circle {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid #444;
+            display: flex;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .day-check.active .day-circle {
+            background: #fb923c;
+            border-color: #fb923c;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .worker-total {
+            font-size: 1.5rem;
+            color: #fb923c;
+            text-align: right;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+
+        /* === INVENTORY MODULE CSS === */
+        .stock-card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .stock-name {
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .stock-unit {
+            font-size: 0.8rem;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .stock-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #000;
+            border-radius: 8px;
+            padding: 5px;
+            margin-top: auto;
+        }
+
+        .stock-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 5px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .btn-minus {
+            background: #333;
+            color: #ff6b6b;
+        }
+
+        .btn-plus {
+            background: #333;
+            color: #4ade80;
+        }
+
+        .stock-qty {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+            min-width: 40px;
+        }
+
+
+        /* === CORRECCION LEGIBILIDAD CRONOGRAMA === */
+        #view-cronograma input,
+        #view-cronograma textarea,
+        #view-cronograma select,
+        .task-input {
+            background-color: #2a2a2a !important;
+            /* Fondo gris oscuro */
+            color: #ffffff !important;
+            /* Texto BLANCO puro */
+            border: 1px solid #4a4a4a !important;
+            /* Borde visible */
+            padding: 8px 12px !important;
+            border-radius: 6px !important;
+            font-size: 14px !important;
+        }
+
+        /* Color del texto de ayuda (placeholder) */
+        #view-cronograma input::placeholder,
+        #view-cronograma textarea::placeholder {
+            color: #aaaaaa !important;
+            /* Gris claro */
+            opacity: 1;
+        }
+
+        /* Foco activo (cuando haces clic) */
+        #view-cronograma input:focus,
+        #view-cronograma textarea:focus {
+            border-color: #fb923c !important;
+            /* Borde naranja al escribir */
+            outline: none !important;
+            background-color: #333 !important;
+        }
+
+        /* =======================================================
+           💎 ARQUITECTURA VISUAL (Scope: Global vs Dashboard)
+           ======================================================= */
+
+        /* 1. ESTRUCTURA DE LA GRILLA (Solo para el Dashboard) */
+        .dashboard-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            /* 4 Columnas Fijas */
+            gap: 20px !important;
+            margin-top: 20px !important;
+            width: 100% !important;
+        }
+
+        /* Responsividad: En celulares pasa a 2 columnas */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+
+        /* 2. TARJETA BASE (Estilo "Normal" para Finanzas, Pañol, etc.) */
+        /* Estas son las tarjetas rectangulares y compactas de datos */
+        .card {
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 10px;
+            position: relative;
+
+            /* Reset de comportamiento para asegurar que NO sean gigantes */
+            min-height: auto !important;
+            text-align: left !important;
+            display: block !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+
+        .card h3 {
+            font-size: 1rem;
+            color: #fff;
+            margin: 0 0 5px 0;
+        }
+
+        .card p {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin: 0;
+        }
+
+        /* 3. TARJETA PREMIUM (Estilo EXCLUSIVO para items del Dashboard) */
+        /* Solo aplicamos esto a las cards que estan DENTRO de .dashboard-grid */
+        .dashboard-grid .card {
+            /* Layout Flex para centrar todo */
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            text-align: center !important;
+
+            /* Tamaño y Forma */
+            min-height: 160px !important;
+            border-radius: 16px !important;
+            padding: 20px !important;
+
+            /* Animaciones y Efectos */
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+            cursor: pointer !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3) !important;
+        }
+
+        /* Hover SOLO en el Dashboard */
+        .dashboard-grid .card:hover {
+            transform: translateY(-5px) !important;
+            border-color: #fb923c !important;
+            box-shadow: 0 10px 25px rgba(251, 146, 60, 0.15) !important;
+        }
+
+        /* Iconos Gigantes SOLO en el Dashboard */
+        .dashboard-grid .card .icon-box {
+            font-size: 48px !important;
+            margin-bottom: 15px !important;
+            background: transparent !important;
+            display: block !important;
+            line-height: 1 !important;
+        }
+
+        /* Títulos más grandes SOLO en el Dashboard */
+        .dashboard-grid .card h3 {
+            font-size: 1.1rem !important;
+            font-weight: 600 !important;
+        }
+
+        /* Descripciones del Dashboard */
+        #view-home .card p {
+            text-align: center !important;
+            font-size: 0.85rem !important;
+        }
+
+        .movement-item button:hover {
+            background: #444 !important;
+            color: #ff4444 !important;
+        }
+
+        /* === ESTILOS DE MOVIMIENTOS (FINANZAS) === */
+        .movement-item {
+            display: flex !important;
+            justify-content: space-between !important;
+            /* Fuerza la separación total */
+            align-items: center !important;
+            width: 100% !important;
+            padding: 20px !important;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            box-sizing: border-box;
+            /* Evita desbordes */
+        }
+
+        /* Grupo de la Derecha (Precio + Boton) */
+        .movement-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            /* Espacio entre precio y cruz */
+        }
+
+        /* Boton de Borrar (Estilo Minimalista) */
+        .btn-delete-move {
+            background: transparent !important;
+            border: 1px solid #333 !important;
+            color: #666 !important;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            font-size: 16px;
+        }
+
+        .btn-delete-move:hover {
+            background: rgba(255, 68, 68, 0.1) !important;
+            border-color: #ff4444 !important;
+            color: #ff4444 !important;
+            transform: scale(1.1);
+        }
+
+        /* =======================================================
+           📱 ARQUITECTURA MÓVIL DEFINITIVA (< 768px)
+           ======================================================= */
+        @media screen and (max-width: 768px) {
+
+            /* 1. RESET BASE Y BLOQUEO DE SCROLL GLOBAL */
+            body,
+            html {
+                background-color: #0a0a0a !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                height: 100vh !important;
+                width: 100vw !important;
+                overflow: hidden !important;
+            }
+
+            /* 2. LIMPIEZA DE MÁRGENES HEREDADOS DE PC (EL CRÁTER) */
+            #app-layout,
+            #view-home,
+            .view-section,
+            .view-container {
+                padding-top: 0 !important;
+                min-height: 0 !important;
+            }
+
+            #app-layout {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                height: 100vh !important;
+            }
+
+            /* Ocultar barra lateral de PC y el espaciador gigante */
+            aside,
+            #sidebar,
+            .sidebar {
+                display: none !important;
+            }
+
+            header#main-header+div {
+                display: none !important;
+            }
+
+            /* 3. HEADER FIJO Y COMPACTO */
+            header#main-header {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 70px !important;
+                padding: 0 15px !important;
+                background: rgba(10, 10, 10, 0.98) !important;
+                border-bottom: 1px solid #222 !important;
+                z-index: 5000 !important;
+            }
+
+            .brand-title {
+                font-size: 16px !important;
+            }
+
+            .brand-icon {
+                height: 30px !important;
+            }
+
+            /* 4. CONTENIDO PRINCIPAL (ENCAJONADO MATEMÁTICO) */
+            #main-content {
+                position: fixed !important;
+                top: 70px !important;
+                /* Empieza bajo el header */
+                bottom: 70px !important;
+                /* Termina sobre la barra nav */
+                left: 0 !important;
+                width: 100vw !important;
+                height: calc(100vh - 140px) !important;
+                /* Espacio exacto */
+                margin: 0 !important;
+                padding: 15px !important;
+                overflow-y: auto !important;
+                /* Única zona scrolleable */
+                -webkit-overflow-scrolling: touch !important;
+                z-index: 10 !important;
+            }
+
+            /* 5. VISTAS Y SUPERPOSICIÓN (BLINDADO) */
+            .view-container.hidden,
+            .view-section.hidden {
+                display: none !important;
+            }
+
+            #view-home:not(.hidden) {
+                display: block !important;
+            }
+
+            /* 6. CHAT SALVADO (Fuerza flex anulando el block de JS) */
+            #view-chat:not(.hidden) {
+                display: flex !important;
+                flex-direction: column !important;
+                height: 100% !important;
+                padding: 0 !important;
+            }
+
+            .chat-layout {
+                height: 100% !important;
+                max-width: 100% !important;
+            }
+
+            #chat-messages,
+            .chat-history {
+                flex-grow: 1 !important;
+                overflow-y: auto !important;
+                padding-bottom: 15px !important;
+            }
+
+            .chat-footer {
+                flex-shrink: 0 !important;
+                padding-bottom: 5px !important;
+            }
+
+            /* 7. MATAR MÁRGENES DE TÍTULOS */
+            .view-container>.section-title:first-child,
+            #view-home>.section-title:first-child,
+            .view-section>h1:first-child,
+            .view-section>h2:first-child {
+                margin-top: 0 !important;
+                padding-top: 0 !important;
+                margin-bottom: 15px !important;
+                line-height: 1.2 !important;
+            }
+
+            /* 8. DASHBOARD 2 COLUMNAS */
+            .dashboard-grid {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 15px !important;
+                margin-top: 0 !important;
+            }
+
+            .dashboard-grid .card {
+                min-height: 130px !important;
+                padding: 15px 10px !important;
+                margin: 0 !important;
+            }
+
+            /* 9. BOTTOM NAV (CARRUSEL PERFECTO) */
+            #main-nav {
+                position: fixed !important;
+                bottom: 0 !important;
+                left: 0 !important;
+                width: 100vw !important;
+                height: 70px !important;
+                background: #111 !important;
+                border-top: 1px solid #333 !important;
+                z-index: 5000 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                overflow: hidden !important;
+            }
+
+            /* CORRECCIÓN: Fuerza al div interior a ser fila, anula el style="flex-direction:column" */
+            #main-nav>div {
+                display: flex !important;
+                flex-direction: row !important;
+                /* BALA DE PLATA */
+                flex-wrap: nowrap !important;
+                height: 100% !important;
+                width: 100% !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                -webkit-overflow-scrolling: touch !important;
+                scrollbar-width: none !important;
+                justify-content: flex-start !important;
+                align-items: center !important;
+                gap: 5px !important;
+                padding: 0 5px !important;
+            }
+
+            #main-nav>div::-webkit-scrollbar {
+                display: none !important;
+            }
+
+            .nav-btn {
+                flex: 0 0 75px !important;
+                /* Botones incomprimibles */
+                height: 65px !important;
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: center !important;
+                align-items: center !important;
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+
+            .nav-btn svg {
+                width: 24px !important;
+                height: 24px !important;
+                margin-bottom: 4px !important;
+            }
+
+            .nav-label {
+                font-size: 0.65rem !important;
+                white-space: nowrap !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app-layout">
+        <nav id="main-nav">
+            <div style="display: flex; flex-direction: column; gap: 5px;">
+
+                <button class="nav-btn active" onclick="showView('view-home')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+                    </svg>
+                    <span class="nav-label">Inicio</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-chat')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+                    </svg>
+                    <span class="nav-label">Chat</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-finance')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span class="nav-label">Finanzas</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-orders')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5m8.25 3v6.75m0 0l-3-3m3 3l3-3M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" />
+                    </svg>
+                    <span class="nav-label">Pedidos</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-gremios')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z" />
+                    </svg>
+                    <span class="nav-label">Gremios</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-cronograma')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                    </svg>
+                    <span class="nav-label">Cronograma</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-personal')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" />
+                    </svg>
+                    <span class="nav-label">Personal</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-inventory')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" />
+                    </svg>
+                    <span class="nav-label">Pañol</span>
+                </button>
+
+                <button class="nav-btn" onclick="showView('view-diary')">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-6 h-6">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+                    </svg>
+                    <span class="nav-label">Diario</span>
+                </button>
+            </div>
+        </nav>
+
+        <main id="main-content">
+
+            <header id="main-header">
+                <div class="header-inner">
+                    <div class="brand-logo" onclick="setView('home')">
+                        <svg class="brand-icon" viewBox="0 0 5554.48 6051.74">
+                            <path fill="#ffffff"
+                                d="M30.87 6051.74l3108.23 0 0 -6051.75 -3108.23 1708.48 -30.88 30.87 30.88 4312.4zm1099 -311.8l0 -3035 -873.01 504.04 2.91 -262.44 868.02 -501.16 1694.15 978.12 1.05 2316.44 -1693.12 0z" />
+                            <path fill="#ffffff"
+                                d="M5533.44 6051.74l-2118.01 0 0 -4123.8 2118.01 1164.2 21.04 21.03 -21.04 2938.57zm-748.88 -212.47l0 -2068.11 594.88 343.46 -1.98 -178.83 -591.49 -341.5 -1154.43 666.51 -0.71 1578.47 1153.73 0z" />
+                        </svg>
+                        <div class="brand-text-col">
+                            <div class="brand-title">JCM <span>Construcciones</span></div>
+                            <div class="brand-tagline">Pensar. Construir. Habitar.</div>
+                        </div>
+                    </div>
+
+                    <button class="btn-export-solid" onclick="exportarCSV()">
+                        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                        </svg>
+                        Exportar
+                    </button>
+                </div>
+            </header>
+            <div style="height: 70px;"></div>
+            <section id="view-home" class="view-container">
+                <div class="section-title">Panel de Control</div>
+                <div class="dashboard-grid">
+                    <div class="card" onclick="showView('view-finance')">
+                        <div class="icon-box">💰</div>
+                        <h3>Finanzas</h3>
+                        <p>Balance y Caja</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-orders')">
+                        <div class="icon-box">📦</div>
+                        <h3>Pedidos</h3>
+                        <p>Materiales</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-gremios')">
+                        <div class="icon-box">🛠️</div>
+                        <h3>Gremios</h3>
+                        <p>Directorio</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-chat')">
+                        <div class="icon-box">🧠</div>
+                        <h3>Consultas</h3>
+                        <p>Asistente IA</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-cronograma')">
+                        <div class="icon-box">📅</div>
+                        <h3>Cronograma</h3>
+                        <p>Hitos y Tareas</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-personal')">
+                        <div class="icon-box">👷</div>
+                        <h3>Personal</h3>
+                        <p>Control de Jornales</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-inventory')">
+                        <div class="icon-box">🧱</div>
+                        <h3>El Pañol</h3>
+                        <p>Stock y Materiales</p>
+                    </div>
+
+                    <div class="card" onclick="showView('view-diary')">
+                        <div class="icon-box">🌤️</div>
+                        <h3>Diario</h3>
+                        <p>Registro de Obra</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-chat" class="view-container hidden" style="height: 100%;">
+                <div class="chat-layout">
+                    <div id="chat-container" class="chat-history">
+                        <div class="msg msg-ai">Hola, soy tu asistente JCM. ¿Qué registramos hoy?</div>
+                    </div>
+                    <div class="chat-footer">
+                        <div class="chat-input-wrapper"
+                            style="display: flex; align-items: center; gap: 10px; background: #1a1a1a; border: 1px solid #333; border-radius: 999px; padding: 10px 20px; width: 100%; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+
+                            <button id="btn-mic"
+                                style="background: none; border: none; color: #fb923c; cursor: pointer; padding: 5px; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" style="width: 24px; height: 24px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                                </svg>
+                            </button>
+
+                            <input type="text" id="chat-input" placeholder="Escribe o dicta..."
+                                style="flex: 1; background: transparent; border: none; color: white; outline: none; font-size: 16px; font-family: 'Inter', sans-serif;">
+
+                            <button id="btn-send" onclick="handleChat()"
+                                style="background: none; border: none; color: #fb923c; cursor: pointer; padding: 5px; display: flex; align-items: center; justify-content: center;">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                    stroke="currentColor" style="width: 24px; height: 24px;">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-finanzas" class="view-container hidden">
+                <div class="section-title">Control Financiero</div>
+
+                <div class="card">
+                    <div class="contract-input-group">
+                        <label>Contrato Total</label>
+                        <input type="number" id="contract-total" placeholder="$ 0.00"
+                            onchange="updateContract(this.value)">
+                    </div>
+                </div>
+
+                <div class="dash-grid" style="margin-bottom: 20px;">
+                    <div class="card" style="margin:0; text-align: center;">
+                        <h3 style="margin-top:0; color:var(--text-muted); font-size:0.6rem;">CASHFLOW (EN CAJA)</h3>
+                        <div id="kpi-cashflow" style="font-size:1.5rem; font-weight:700; color:var(--success);">$ 0
+                        </div>
+                    </div>
+                    <div class="card" style="margin:0; text-align: center;">
+                        <h3 style="margin-top:0; color:var(--text-muted); font-size:0.6rem;">SALDO OBRA</h3>
+                        <div id="kpi-balance" style="font-size:1.5rem; font-weight:700; color:var(--primary);">$ 0</div>
+                    </div>
+                </div>
+
+                <div class="section-title">Movimientos</div>
+                <div id="expense-list"></div>
+            </section>
+
+            <section id="view-pedidos" class="view-container hidden">
+                <div class="section-title">Pedidos de Materiales</div>
+                <div class="card">
+                    <p style="text-align:center; color:var(--text-muted); font-size: 0.9rem;">Usa el chat para agregar
+                        pedidos.</p>
+                </div>
+                <div id="orders-list"></div>
+            </section>
+
+            <section id="view-gremios" class="view-container hidden">
+                <div class="section-title">Directorio de Gremios</div>
+                <div class="card">
+                    <p style="text-align:center; color:var(--text-muted); font-size: 0.9rem;">Usa el chat para agendar
+                        contactos.</p>
+                </div>
+                <div id="contacts-list"></div>
+            </section>
+
+            <section id="view-cronograma" class="view-container hidden">
+                <div class="section-title">Cronograma de Obra</div>
+                <div class="card">
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <input type="text" id="task-desc" placeholder="Nueva tarea..." class="input-capsule"
+                            style="background:var(--bg-app); border-radius:12px; padding:12px; min-width: 150px;">
+                        <input type="date" id="task-date" class="input-capsule"
+                            style="background:var(--bg-app); border-radius:12px; padding:12px; max-width:160px; color-scheme: dark;">
+                        <button onclick="manualAddTarea()" class="btn-action"
+                            style="background:var(--primary); color:black; border-radius:12px; width: 44px;">+</button>
+                    </div>
+                </div>
+                <div id="timeline-container" class="mt-6 space-y-4"></div>
+            </section>
+
+            <div id="view-personal" class="view-container hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="section-title" style="margin:0;">👷 Control de Jornales</div>
+                    <button onclick="addWorker()"
+                        style="background: #fb923c; color: #000; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">+
+                        Nuevo</button>
+                </div>
+
+                <div id="workers-list"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;">
+                </div>
+            </div>
+
+            <div id="view-inventory" class="view-container hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <div class="section-title" style="margin:0;">🧱 Stock en Obra</div>
+                    <button onclick="addItemPrompt()"
+                        style="background: #fb923c; color: #000; border: none; padding: 10px 20px; border-radius: 8px; font-weight: bold; cursor: pointer;">+
+                        Material</button>
+                </div>
+                <div id="inventory-list"
+                    style="display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 15px;">
+                </div>
+            </div>
+
+            <div id="view-diary" class="view-container hidden">
+                <div class="section-title">📒 Diario de Obra</div>
+
+                <div
+                    style="background: #1e1e1e; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #333;">
+                    <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                        <input type="date" id="diary-date"
+                            style="background:#333; border:none; color:#fff; padding:10px; border-radius:6px; flex:1; color-scheme: dark;">
+                        <button onclick="fetchWeather()"
+                            style="background:#333; border:1px solid #fb923c; color:#fb923c; padding:10px; border-radius:6px; cursor:pointer;">
+                            📍 Detectar Clima
+                        </button>
+                    </div>
+
+                    <select id="diary-weather"
+                        style="width:100%; background:#333; border:none; color:#fff; padding:10px; border-radius:6px; margin-bottom:10px;">
+                        <option value="☀️ Soleado">☀️ Soleado</option>
+                        <option value="⛅ Nublado">⛅ Nublado</option>
+                        <option value="🌧️ Lluvia">🌧️ Lluvia</option>
+                        <option value="⛈️ Tormenta">⛈️ Tormenta</option>
+                        <option value="💨 Viento">💨 Viento</option>
+                    </select>
+
+                    <textarea id="diary-note" placeholder="¿Qué pasó hoy? (Ej: Se llenó la losa, faltó material...)"
+                        style="width:100%; height:80px; background:#333; border:none; color:#fff; padding:10px; border-radius:6px; margin-bottom:10px; font-family: inherit; font-size: 1rem;"></textarea>
+
+                    <button onclick="addDiaryEntry()"
+                        style="width:100%; background:#fb923c; color:#000; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer;">Guardar
+                        Entrada</button>
+                </div>
+
+                <div id="diary-list" style="display: flex; flex-direction: column; gap: 15px;">
+                </div>
+            </div>
+
+            <div id="view-orders" class="view-section" style="display: none; text-align: center; padding: 50px;">
+                <h1>📦 Pedidos</h1>
+                <p style="color: #888;">Módulo de gestión de compras en construcción.</p>
+            </div>
+
+            <div id="view-gremios" class="view-section" style="display: none; text-align: center; padding: 50px;">
+                <h1>🛠️ Gremios</h1>
+                <p style="color: #888;">Directorio de contactos en construcción.</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- 1. CONFIGURACION API ---
+
+        // System Prompt V3: Mente Maestra de Obra
+        const SYSTEM_PROMPT = `
+        Eres el "JCM Site Companion", un Ingeniero Civil Senior y Jefe de Obra experto.
+        Tu mision es gestionar integralmente la obra: Finanzas, Pedidos, Gremios y Consultas.
+
+        CLASIFICACION DE INTENCIONES (Responde SIEMPRE en JSON):
+
+        1. GASTO (Salida de dinero): "Compre...", "Gaste...", "Pague..."
+           JSON: {"tipo": "gasto", "item": "...", "monto": 100, "categoria": "Materiales|Mano de Obra|Varios", "fecha": "YYYY-MM-DD"}
+
+        2. INGRESO (Entrada de dinero): "Cobre...", "Me pagaron...", "Entro anticipo..."
+           JSON: {"tipo": "ingreso", "item": "...", "monto": 100, "fecha": "YYYY-MM-DD"}
+
+        3. PEDIDO (Material pendiente): "Anota pedir...", "Falta comprar...", "Necesito..."
+           JSON: {"tipo": "pedido", "item": "...", "estado": "pendiente"}
+
+        4. CONTACTO (Agenda): "Agendar a...", "Guardar numero de..."
+           JSON: {"tipo": "contacto", "nombre": "...", "rubro": "...", "telefono": "..."}
+
+        5. CONSULTA TECNICA (Duda): "Como calculo...", "Cuanto lleva..."
+           JSON: {"tipo": "consulta", "respuesta": "..."}
+           (Usa formato Markdown, calculos precisos y 10% desperdicio en materiales).
+
+        6. TAREA: "Agendar llenar losa el viernes". -> {"tipo": "tarea", "descripcion": "Llenar losa", "fecha": "YYYY-MM-DD"}
+        `;
+
+        // --- 2. DATA & STATE ---
+        let transactions = JSON.parse(localStorage.getItem('jcm_transactions')) || [];
+        let orders = JSON.parse(localStorage.getItem('jcm_orders')) || [];
+        let contacts = JSON.parse(localStorage.getItem('jcm_contacts')) || [];
+        let cronograma = JSON.parse(localStorage.getItem('jcm_cronograma')) || [];
+        let config = JSON.parse(localStorage.getItem('jcm_config')) || { contractAmount: 0 };
+
+        // --- 3. INIT & NAVIGATION ---
+        function initApp() {
+            console.log("App Initializing...");
+
+            // Setup Chat Events
+            const btnSend = document.getElementById('btn-send');
+            const chatIn = document.getElementById('chat-input');
+            const micBtn = document.getElementById('btn-mic');
+
+            if (btnSend) btnSend.addEventListener('click', handleChat);
+            if (chatIn) chatIn.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') handleChat();
+            });
+
+            // Initial Render
+            renderFinanceView();
+
+            // Load correct contract amount
+            const contractInput = document.getElementById('contract-total');
+            if (contractInput) contractInput.value = config.contractAmount;
+
+            setupVoice(micBtn, chatIn);
+        }
+
+        function setView(viewName) {
+            // 1. Ocultar TODAS las secciones primero
+            const sections = document.querySelectorAll('.view-container');
+            sections.forEach(section => {
+                section.classList.add('hidden');
+                section.style.display = 'none'; // Ensure CSS override if inline styles exist
+            });
+
+            // 2. Desactivar TODOS los botones del menú lateral
+            const navButtons = document.querySelectorAll('.nav-btn');
+            navButtons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // 3. Mostrar la sección deseada
+            const targetId = `view-${viewName}`;
+            const targetView = document.getElementById(targetId);
+
+            if (targetView) {
+                targetView.classList.remove('hidden');
+                targetView.style.display = 'block'; // Ensure CSS override
+
+                // Si la vista es "Personal", forzamos el renderizado de los obreros
+                if (viewName === 'personal' && typeof renderWorkers === 'function') {
+                    renderWorkers();
+                }
+            } else {
+                console.error(`La vista con ID '${targetId}' no existe.`);
+                // Fallback al home si falla
+                const homeView = document.getElementById('view-home');
+                if (homeView) {
+                    homeView.classList.remove('hidden');
+                    homeView.style.display = 'block';
+                }
+                return;
+            }
+
+            // 4. Activar el botón correspondiente en el menú lateral
+            // Buscamos el botón que tenga el onclick apuntando a esta vista
+            // O usamos el ID nav-btn-{viewName} si existe (mi codigo original usaba IDs)
+            const btn = document.getElementById(`nav-btn-${viewName}`);
+            if (btn) btn.classList.add('active');
+
+            window.scrollTo(0, 0);
+
+            // Trigger Logic Refreshes
+            if (viewName === 'finanzas') renderFinanceView();
+            if (viewName === 'pedidos') renderOrdersView();
+            if (viewName === 'gremios') renderContactsView();
+            if (viewName === 'cronograma') renderCronograma();
+            if (viewName === 'personal') renderWorkers();
+            if (viewName === 'inventory') renderInventory();
+            if (viewName === 'diary') renderDiary();
+        }
+
+        // Auto-run init
+        window.onload = initApp;
+
+
+
+        // ==========================================================
+        // 🛰️ MOTOR IA V7.0 (AUTO-DESCUBRIMIENTO)
+        // ==========================================================
+
+        // Variable para guardar el modelo que sabemos que funciona
+        let cachedModel = null;
+
+        async function getAvailableModel(apiKey) {
+            if (cachedModel) return cachedModel;
+
+            console.log("🔍 Consultando modelos disponibles a Google...");
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${apiKey}`);
+
+                if (!response.ok) {
+                    throw new Error(`Error al listar modelos: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                // Buscamos modelos que sirvan para chatear (generateContent)
+                // Preferimos los 'gemini' y evitamos los 'vision' para texto puro si es posible
+                const viableModels = data.models
+                    .filter(m => m.supportedGenerationMethods.includes("generateContent"))
+                    .filter(m => m.name.includes("gemini"));
+
+                if (viableModels.length === 0) {
+                    // Si no encuentra gemini, usa cualquiera que genere contenido
+                    return 'gemini-pro'; // Fallback por defecto
+                }
+
+                // Prioridad: Flash > Pro > 1.5 > 1.0
+                const preferred = viableModels.find(m => m.name.includes("flash")) ||
+                    viableModels.find(m => m.name.includes("1.5")) ||
+                    viableModels[0];
+
+                // La API devuelve "models/gemini-pro", nosotros necesitamos solo el nombre o la ruta completa
+                // La API de generate acepta la ruta completa "models/..."
+                cachedModel = preferred.name.replace("models/", "");
+                console.log(`✅ Modelo seleccionado automáticamante: ${cachedModel}`);
+                return cachedModel;
+
+            } catch (e) {
+                console.error("Fallo auto-descubrimiento:", e);
+                return 'gemini-pro'; // Fallback blindado
+            }
+        }
+
+        function getGeminiKey() {
+            let key = localStorage.getItem('JCM_GEMINI_KEY');
+
+            // Si no hay clave, pedirla
+            if (!key || key.length < 20) {
+                // Borramos cualquier basura previa
+                localStorage.removeItem('JCM_GEMINI_KEY');
+
+                const rawKey = prompt("🔑 REINICIO DE SEGURIDAD:\n\nTu clave anterior podia tener espacios invisibles.\nPor favor, pega tu API KEY de 'Google AI Studio' nuevamente:");
+
+                if (rawKey && rawKey.length > 10) {
+                    // 🧹 LIMPIEZA AGRESIVA: Quitamos espacios, saltos de linea y tabulaciones
+                    const cleanKey = rawKey.trim().replace(/[\r\n\s]/g, '');
+
+                    // Guardamos la version limpia
+                    localStorage.setItem('JCM_GEMINI_KEY', cleanKey);
+
+                    // Feedback al usuario
+                    alert(`✅ Clave guardada correctamente.\nInicio: ${cleanKey.substring(0, 5)}...\nLargo: ${cleanKey.length} caracteres.`);
+
+                    return cleanKey;
+                } else {
+                    return null;
+                }
+            }
+            return key;
+        }
+
+        // 2. LLAMADA A LA API (Con diagnostico)
+        async function callGemini(promptText) {
+            const apiKey = getGeminiKey();
+            if (!apiKey) throw new Error("CANCELADO_POR_USUARIO");
+
+            // 1. Descubrir que modelo usar (Solo la primera vez)
+            const modelName = await getAvailableModel(apiKey);
+
+            // 2. Construir URL
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${apiKey}`;
+
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ role: "user", parts: [{ text: SYSTEM_PROMPT + "\n\n" + promptText }] }]
+                    })
+                });
+
+                if (!response.ok) {
+                    // Si falla incluso con el modelo descubierto, es la Key o la Cuota
+                    if (response.status === 400 || response.status === 403) {
+                        localStorage.removeItem('JCM_GEMINI_KEY');
+                        throw new Error("CLAVE_INVALIDA_FINAL");
+                    }
+                    if (response.status === 429) throw new Error("SISTEMA_SATURADO");
+
+                    throw new Error(`Error API: ${response.status}`);
+                }
+
+                const data = await response.json();
+                return data.candidates[0].content.parts[0].text;
+
+            } catch (error) {
+                console.error("❌ Error final:", error);
+                throw error;
+            }
+        }
+
+
+
+        // --- 5. RESPONSE HANDLING ---
+        function handleGeminiResponse(responseText) {
+            const cleanText = responseText.replace(/```json/g, '').replace(/```/g, '').trim();
+            try {
+                if (cleanText.startsWith('{')) {
+                    const data = JSON.parse(cleanText);
+                    processIntent(data);
+                } else {
+                    addMessage(responseText, 'ai');
+                }
+            } catch (e) {
+                addMessage(responseText, 'ai');
+            }
+        }
+
+        function processIntent(data) {
+            const timestamp = Date.now();
+
+            if (data.tipo === 'gasto' || data.tipo === 'ingreso') {
+                transactions.push({ id: timestamp, ...data });
+                localStorage.setItem('jcm_transactions', JSON.stringify(transactions));
+                addMessage(`✅ ${data.tipo.toUpperCase()} registrado: ${data.item} ($${data.monto})`, 'ai');
+                renderFinanceView();
+            }
+            else if (data.tipo === 'pedido') {
+                orders.push({ id: timestamp, item: data.item, estado: 'pendiente' });
+                localStorage.setItem('jcm_orders', JSON.stringify(orders));
+                addMessage(`📋 Pedido anotado: ${data.item}`, 'ai');
+                renderOrdersView();
+            }
+            else if (data.tipo === 'contacto') {
+                contacts.push({ id: timestamp, ...data });
+                localStorage.setItem('jcm_contacts', JSON.stringify(contacts));
+                addMessage(`👷 Contacto guardado: ${data.nombre} (${data.rubro})`, 'ai');
+                renderContactsView();
+            }
+            else if (data.tipo === 'tarea') {
+                addTarea(data.descripcion, data.fecha);
+                addMessage(`📅 Tarea agendada: ${data.descripcion} (${data.fecha})`, 'ai');
+            }
+            else if (data.tipo === 'consulta') {
+                addMessage(data.respuesta, 'ai');
+            }
+        }
+
+        // --- 6. RENDER FUNCTIONS ---
+        function updateContract(val) {
+            config.contractAmount = parseFloat(val) || 0;
+            localStorage.setItem('jcm_config', JSON.stringify(config));
+            renderFinanceView();
+        }
+
+        function renderFinanceView() {
+            const contractInput = document.getElementById('contract-total');
+            if (contractInput && document.activeElement !== contractInput) contractInput.value = config.contractAmount;
+
+            const totalIncome = transactions.filter(t => t.tipo === 'ingreso').reduce((s, t) => s + parseFloat(t.monto), 0);
+            const totalExpense = transactions.filter(t => t.tipo === 'gasto').reduce((s, t) => s + parseFloat(t.monto), 0);
+
+            // KPIs
+            const kpiCash = document.getElementById('kpi-cashflow');
+            const kpiBal = document.getElementById('kpi-balance');
+
+            if (kpiCash) kpiCash.textContent = `$${(totalIncome - totalExpense).toLocaleString('es-AR')}`;
+            if (kpiBal) kpiBal.textContent = `$${(config.contractAmount - totalExpense).toLocaleString('es-AR')}`;
+
+            // List
+            const listEl = document.getElementById('expense-list');
+            if (!listEl) return;
+
+            listEl.innerHTML = '';
+
+            if (transactions.length === 0) {
+                listEl.innerHTML = '<p style="color:#666; text-align:center; padding:20px;">No hay movimientos registrados.</p>';
+                return;
+            }
+
+            transactions.sort((a, b) => b.id - a.id).forEach(t => {
+                const card = document.createElement('div');
+                // Borde de color según tipo
+                const borderColor = t.tipo === 'ingreso' ? '#4ade80' : '#ff6b6b';
+
+                card.className = 'movement-item';
+                card.style.borderLeft = `4px solid ${borderColor}`;
+
+                card.innerHTML = `
+                    <div style="display: flex; flex-direction: column; gap: 5px;">
+                        <div style="font-size: 1.1rem; font-weight: bold; color: #fff; text-transform: capitalize;">
+                            ${t.item}
+                        </div>
+                        <div style="font-size: 0.8rem; color: #888; font-family: monospace;">
+                            ${t.fecha || 'Hoy'} • <span style="color:${borderColor}">${t.tipo.toUpperCase()}</span>
+                        </div>
+                    </div>
+
+                    <div class="movement-right">
+                        <div style="font-size: 1.3rem; font-weight: bold; color: ${borderColor};">
+                            ${t.tipo === 'ingreso' ? '+' : '-'}$${parseFloat(t.monto).toLocaleString()}
+                        </div>
+                        
+                        <button class="btn-delete-move" onclick="deleteItem('transactions', ${t.id})" title="Eliminar">
+                            ✕
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function renderOrdersView() {
+            const listEl = document.getElementById('orders-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+            orders.forEach(o => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `
+                    <div style="display:flex; align-items:center; gap:10px; flex:1;">
+                        <input type="checkbox" ${o.estado === 'comprado' ? 'checked' : ''} onchange="toggleOrder(${o.id})">
+                        <span style="color:white; ${o.estado === 'comprado' ? 'text-decoration:line-through; color:gray' : ''}">${o.item}</span>
+                    </div>
+                    <button onclick="deleteItem('orders', ${o.id})" class="btn-del">✕</button>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        function renderContactsView() {
+            const listEl = document.getElementById('contacts-list');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+            contacts.forEach(c => {
+                const div = document.createElement('div');
+                div.className = 'card';
+                div.innerHTML = `
+                    <div style="flex:1;">
+                        <h3 style="color:white; margin:0;">${c.nombre}</h3>
+                        <div style="color:gray; font-size:0.8rem;">${c.rubro}</div>
+                    </div>
+                    <div style="display:flex; gap:10px;">
+                        <a href="https://wa.me/${c.telefono.replace(/[^0-9]/g, '')}" target="_blank" class="btn-action" style="background:#25D366; width:36px; height:36px; color:white; text-decoration:none;">WA</a>
+                        <button onclick="deleteItem('contacts', ${c.id})" class="btn-del">✕</button>
+                    </div>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        // --- 7. HELPER FUNCTIONS ---
+        function renderCronograma() {
+            const listEl = document.getElementById('timeline-container');
+            if (!listEl) return;
+            listEl.innerHTML = '';
+
+            cronograma.sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
+
+            cronograma.forEach(t => {
+                const today = new Date().toISOString().split('T')[0];
+                const isLate = t.fecha < today && !t.completada;
+
+                const div = document.createElement('div');
+                div.className = `timeline-item ${t.completada ? 'task-done' : ''} ${isLate ? 'task-late' : ''}`;
+                div.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <div style="font-weight:600; font-size:1rem; color:var(--text-main);">${t.descripcion}</div>
+                            <div style="font-size:0.8rem; color:var(--text-muted);">📅 ${t.fecha || 'Sin fecha'}</div>
+                        </div>
+                        <div style="display:flex; gap:10px;">
+                            <input type="checkbox" ${t.completada ? 'checked' : ''} onchange="toggleTarea(${t.id})" style="width:20px; height:20px; accent-color:var(--primary);">
+                            <button onclick="deleteItem('cronograma', ${t.id})" class="btn-del">✕</button>
+                        </div>
+                    </div>
+                `;
+                listEl.appendChild(div);
+            });
+        }
+
+        function addTarea(desc, date) {
+            if (!desc) return;
+            cronograma.push({ id: Date.now(), descripcion: desc, fecha: date || new Date().toISOString().split('T')[0], completada: false });
+            localStorage.setItem('jcm_cronograma', JSON.stringify(cronograma));
+            renderCronograma();
+        }
+
+        function manualAddTarea() {
+            const desc = document.getElementById('task-desc').value;
+            const date = document.getElementById('task-date').value;
+            if (desc) {
+                addTarea(desc, date);
+                document.getElementById('task-desc').value = '';
+            }
+        }
+
+        function toggleTarea(id) {
+            const task = cronograma.find(t => t.id === id);
+            if (task) {
+                task.completada = !task.completada;
+                localStorage.setItem('jcm_cronograma', JSON.stringify(cronograma));
+                renderCronograma();
+            }
+        }
+
+        function deleteItem(type, id) {
+            if (!confirm('¿Borrar elemento?')) return;
+            if (type === 'transactions') {
+                transactions = transactions.filter(i => i.id !== id);
+                localStorage.setItem('jcm_transactions', JSON.stringify(transactions));
+                renderFinanceView();
+            } else if (type === 'orders') {
+                orders = orders.filter(i => i.id !== id);
+                localStorage.setItem('jcm_orders', JSON.stringify(orders));
+                renderOrdersView();
+            } else if (type === 'contacts') {
+                contacts = contacts.filter(i => i.id !== id);
+                localStorage.setItem('jcm_contacts', JSON.stringify(contacts));
+                renderContactsView();
+            } else if (type === 'cronograma') {
+                cronograma = cronograma.filter(i => i.id !== id);
+                localStorage.setItem('jcm_cronograma', JSON.stringify(cronograma));
+                renderCronograma();
+            }
+        }
+
+        function toggleOrder(id) {
+            const order = orders.find(o => o.id === id);
+            if (order) {
+                order.estado = order.estado === 'pendiente' ? 'comprado' : 'pendiente';
+                localStorage.setItem('jcm_orders', JSON.stringify(orders));
+                renderOrdersView();
+            }
+        }
+
+        function exportData() {
+            let csv = "Fecha;Tipo;Item;Monto\n";
+            transactions.forEach(t => csv += `${t.fecha || ''};${t.tipo};${t.item};${t.monto || 0}\n`);
+            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.download = `JCM_Obra_Export.csv`;
+            link.click();
+        }
+
+        function addMessage(text, sender) {
+            const chatContainer = document.getElementById('chat-container');
+            if (!chatContainer) return;
+
+            const div = document.createElement('div');
+            div.className = `msg msg-${sender}`;
+            div.innerText = text;
+            chatContainer.appendChild(div);
+            // chatContainer.scrollTop = chatContainer.scrollHeight; // Auto scroll removed as it might be annoying on typing
+            div.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Chat Listeners
+
+        // Chat Listeners
+        // 3. MANEJO DEL CHAT (Visualizacion de Errores)
+        async function handleChat() {
+            const input = document.getElementById('chat-input');
+            const msg = input.value.trim();
+            if (!msg) return;
+
+            // UI: Mostrar mensaje usuario uses existing ID 'chat-container'
+            const chatBox = document.getElementById('chat-container');
+            if (chatBox) {
+                const div = document.createElement('div');
+                div.className = 'msg msg-user';
+                div.innerText = msg;
+                chatBox.appendChild(div);
+                div.scrollIntoView({ behavior: 'smooth' });
+            }
+
+            input.value = "Pensando...";
+            input.disabled = true;
+
+            try {
+                const response = await callGemini(msg);
+
+                // UI: Mostrar respuesta IA
+                if (response) {
+                    // Pass to existing handler for JSON parsing and intent processing
+                    handleGeminiResponse(response);
+                }
+
+            } catch (error) {
+                let errorMsg = "❌ Error de conexión. Intenta de nuevo.";
+
+                if (error.message.includes("CLAVE_INVALIDA")) {
+                    errorMsg = "🔑 Tu API Key no funcionó. Se ha borrado. Recarga la página para poner una nueva de 'AI Studio'.";
+                } else if (error.message.includes("CANCELADO")) {
+                    errorMsg = "⚠️ Se requiere una API Key para funcionar.";
+                }
+
+                addMessage(errorMsg, 'ai');
+            } finally {
+                input.value = "";
+                input.disabled = false;
+                input.focus();
+            }
+        }
+
+        function toggleChatUI(enabled) {
+            const btn = document.getElementById('btn-send');
+            const inp = document.getElementById('chat-input');
+            const mic = document.getElementById('btn-mic');
+
+            if (enabled) {
+                btn.disabled = false;
+                btn.style.opacity = "1";
+                inp.disabled = false;
+                mic.style.pointerEvents = "auto";
+                inp.focus();
+            } else {
+                btn.disabled = true;
+                btn.style.opacity = "0.5";
+                inp.disabled = true;
+                mic.style.pointerEvents = "none";
+            }
+        }
+
+        // --- 7. VOICE DICTATION (Refactored) ---
+        function setupVoice(micBtn, chatInput) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+            if (SpeechRecognition && micBtn) {
+                const recognition = new SpeechRecognition();
+                recognition.lang = 'es-AR';
+                recognition.continuous = false;
+                recognition.interimResults = false;
+
+                micBtn.addEventListener('click', () => {
+                    try {
+                        recognition.start();
+                    } catch (error) {
+                        recognition.stop();
+                    }
+                });
+
+                recognition.onstart = () => {
+                    console.log("Escuchando...");
+                    micBtn.classList.add("listening");
+                    chatInput.placeholder = "Escuchando...";
+                };
+
+                recognition.onend = () => {
+                    micBtn.classList.remove("listening");
+                    chatInput.placeholder = "Escribe o dicta...";
+                };
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    chatInput.value = transcript;
+                };
+
+                recognition.onerror = (event) => {
+                    micBtn.classList.remove("listening");
+                };
+            }
+        }
+
+        // --- 8. GLOBAL HELPERS ---
+        const exportarCSV = exportData;
+
+        // ==========================================
+        // 👷 GESTIÓN DE PERSONAL V2.0 (Jornal + Tanto)
+        // ==========================================
+
+        let workers = JSON.parse(localStorage.getItem('JCM_WORKERS')) || [];
+
+        // 1. AGREGAR OBRERO (CON SELECTOR DE MODO)
+        function addWorker() {
+            const name = prompt("Nombre del Obrero / Contratista:");
+            if (!name) return;
+
+            const typeInput = prompt("¿Tipo de Contratación?\nEscribe 1 para JORNAL (x Día)\nEscribe 2 para TANTO (Precio Fijo Global)");
+
+            if (typeInput === "1") {
+                // MODO JORNAL
+                const rate = prompt("Valor del Jornal Diario ($):", "20000");
+                if (!rate || isNaN(rate)) return;
+
+                workers.push({
+                    id: Date.now(),
+                    name: name,
+                    type: 'jornal',
+                    rate: parseFloat(rate),
+                    days: [false, false, false, false, false, false], // Lun-Sab
+                    paidHistory: 0 // Acumulado histórico de semanas anteriores
+                });
+
+            } else if (typeInput === "2") {
+                // MODO TANTO (PRECIO FIJO)
+                const total = prompt("Precio FINAL pactado por el trabajo ($):", "500000");
+                if (!total || isNaN(total)) return;
+
+                workers.push({
+                    id: Date.now(),
+                    name: name,
+                    type: 'fixed',
+                    totalPrice: parseFloat(total),
+                    paidHistory: 0 // Lo que se le fue adelantando
+                });
+            } else {
+                alert("Opción no válida.");
+                return;
+            }
+            saveWorkers();
+        }
+
+        // 2. GUARDAR DATOS
+        function saveWorkers() {
+            localStorage.setItem('JCM_WORKERS', JSON.stringify(workers));
+            renderWorkers();
+        }
+
+        // 3. LOGICA DE JORNAL: TILDAR DIAS
+        function toggleDay(workerId, dayIndex) {
+            const worker = workers.find(w => w.id === workerId);
+            if (worker && worker.type === 'jornal') {
+                worker.days[dayIndex] = !worker.days[dayIndex];
+                saveWorkers();
+            }
+        }
+
+        // 4. LOGICA DE JORNAL: CERRAR SEMANA (Pagar y Resetear)
+        function closeWeek(workerId) {
+            const worker = workers.find(w => w.id === workerId);
+            if (!worker) return;
+
+            const daysWorked = worker.days.filter(d => d).length;
+            const amountToPay = daysWorked * worker.rate;
+
+            if (amountToPay === 0) {
+                alert("No hay días trabajados para pagar.");
+                return;
+            }
+
+            if (confirm(`¿Confirmas el pago de $${amountToPay.toLocaleString()} a ${worker.name}?\n\nEsto sumará al histórico y limpiará la semana para empezar de nuevo.`)) {
+                worker.paidHistory += amountToPay; // Sumar al acumulado
+                worker.days = [false, false, false, false, false, false]; // Resetear semana
+                saveWorkers();
+                alert("✅ Semana cerrada correctamente. Tildes reiniciados.");
+            }
+        }
+
+        // 5. LOGICA DE TANTO: REGISTRAR ADELANTO
+        function addPayment(workerId) {
+            const worker = workers.find(w => w.id === workerId);
+            if (!worker) return;
+
+            const amountStr = prompt(`Ingresa el monto del ADELANTO para ${worker.name}:`, "0");
+            const amount = parseFloat(amountStr);
+
+            if (!amount || isNaN(amount) || amount <= 0) return;
+
+            if ((worker.paidHistory + amount) > worker.totalPrice) {
+                alert("⚠️ Error: El pago excede el total pactado.");
+                return;
+            }
+
+            worker.paidHistory += amount;
+            saveWorkers();
+        }
+
+        function deleteWorker(workerId) {
+            if (confirm("¿Eliminar a este personal definitivamente?")) {
+                workers = workers.filter(w => w.id !== workerId);
+                saveWorkers();
+            }
+        }
+
+        // 6. RENDERIZADO INTELIGENTE (TARJETAS DIFERENCIADAS)
+        function renderWorkers() {
+            const container = document.getElementById('workers-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const daysLabels = ['L', 'M', 'M', 'J', 'V', 'S'];
+
+            workers.forEach(w => {
+                const card = document.createElement('div');
+                card.className = 'worker-card';
+
+                // --- RENDER MODO JORNAL ---
+                if (w.type === 'jornal') {
+                    const daysWorked = w.days.filter(d => d).length;
+                    const currentWeekTotal = daysWorked * w.rate;
+
+                    let daysHtml = '';
+                    w.days.forEach((isActive, index) => {
+                        daysHtml += `
+                            <div class="day-check ${isActive ? 'active' : ''}" onclick="toggleDay(${w.id}, ${index})">
+                                <span>${daysLabels[index]}</span>
+                                <div class="day-circle">${isActive ? '✓' : ''}</div>
+                            </div>
+                        `;
+                    });
+
+                    card.innerHTML = `
+                        <div class="worker-header">
+                            <div>
+                                <div class="worker-name">${w.name} <span style="font-size:0.7em; background:#333; padding:2px 6px; border-radius:4px; color:#fb923c;">JORNAL</span></div>
+                                <div class="worker-rate">Día: $${w.rate.toLocaleString()}</div>
+                            </div>
+                            <button onclick="deleteWorker(${w.id})" style="color:#ff4444; border:none; background:none; cursor:pointer;">✕</button>
+                        </div>
+                        
+                        <div class="days-grid" style="margin: 15px 0;">${daysHtml}</div>
+                        
+                        <div style="background:#222; padding:10px; border-radius:8px; margin-bottom:10px;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.9em; color:#aaa;">
+                                <span>Histórico Pagado:</span>
+                                <span>$${(w.paidHistory || 0).toLocaleString()}</span>
+                            </div>
+                            <div style="display:flex; justify-content:space-between; font-size:1.1em; color:#fff; font-weight:bold; margin-top:5px;">
+                                <span>Esta Semana:</span>
+                                <span style="color:#fb923c;">$${currentWeekTotal.toLocaleString()}</span>
+                            </div>
+                        </div>
+
+                        <button onclick="closeWeek(${w.id})" style="width:100%; background:#fb923c; border:none; padding:10px; border-radius:6px; font-weight:bold; cursor:pointer; color:#000;">
+                            💰 Cerrar Semana y Resetear
+                        </button>
+                    `;
+                }
+
+                // --- RENDER MODO TANTO (FIJO) ---
+                else {
+                    const percentage = Math.min(100, (w.paidHistory / w.totalPrice) * 100).toFixed(1);
+                    const remaining = w.totalPrice - w.paidHistory;
+
+                    card.innerHTML = `
+                        <div class="worker-header">
+                            <div>
+                                <div class="worker-name">${w.name} <span style="font-size:0.7em; background:#333; padding:2px 6px; border-radius:4px; color:#4ade80;">TANTO</span></div>
+                                <div class="worker-rate">Total: $${w.totalPrice.toLocaleString()}</div>
+                            </div>
+                            <button onclick="deleteWorker(${w.id})" style="color:#ff4444; border:none; background:none; cursor:pointer;">✕</button>
+                        </div>
+
+                        <div style="margin: 20px 0;">
+                            <div style="display:flex; justify-content:space-between; font-size:0.9em; color:#ccc; margin-bottom:5px;">
+                                <span>Pagado: $${(w.paidHistory || 0).toLocaleString()}</span>
+                                <span>${percentage}%</span>
+                            </div>
+                            <div style="width:100%; height:10px; background:#333; border-radius:5px; overflow:hidden;">
+                                <div style="width:${percentage}%; height:100%; background:#4ade80;"></div>
+                            </div>
+                            <div style="text-align:right; font-size:0.9em; color:#888; margin-top:5px;">
+                                Falta: $${remaining.toLocaleString()}
+                            </div>
+                        </div>
+
+                        <button onclick="addPayment(${w.id})" style="width:100%; background:#333; border:1px solid #4ade80; color:#4ade80; padding:10px; border-radius:6px; font-weight:bold; cursor:pointer;">
+                            ➕ Registrar Entrega
+                        </button>
+                    `;
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        // INICIALIZAR
+        document.addEventListener('DOMContentLoaded', () => {
+            renderWorkers();
+            renderInventory();
+            // Initialize diary date and render
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('diary-date');
+            if (dateInput) dateInput.value = today;
+            renderDiary();
+        });
+
+        // === LOGICA DE PAÑOL (INVENTARIO) ===
+        let inventory = JSON.parse(localStorage.getItem('JCM_INVENTORY')) || [];
+
+        function renderInventory() {
+            const container = document.getElementById('inventory-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (inventory.length === 0) {
+                container.innerHTML = '<p style="color:#666; grid-column: 1/-1; text-align:center;">El pañol está vacío.</p>';
+                return;
+            }
+
+            inventory.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'stock-card';
+                card.innerHTML = `
+               <div onclick="deleteItemInventory(${item.id})" style="position:absolute; margin-left: auto; cursor:pointer; color:#444; font-size:0.8rem; top:5px; right:10px;">✕</div>
+               <div>
+                   <div class="stock-name">${item.name}</div>
+                   <div class="stock-unit">${item.unit}</div>
+               </div>
+               <div class="stock-controls">
+                   <button class="stock-btn btn-minus" onclick="updateStock(${item.id}, -1)">-</button>
+                   <span class="stock-qty">${item.quantity}</span>
+                   <button class="stock-btn btn-plus" onclick="updateStock(${item.id}, 1)">+</button>
+               </div>
+           `;
+                container.appendChild(card);
+            });
+        }
+
+        function addItemPrompt() {
+            const name = prompt("Nombre del material (ej: Cemento):");
+            if (!name) return;
+            const unit = prompt("Unidad de medida (ej: Bolsas, m3, Unidades):", "Unidades");
+            const qty = parseInt(prompt("Cantidad inicial:", "0")) || 0;
+
+            inventory.push({
+                id: Date.now(),
+                name: name,
+                unit: unit,
+                quantity: qty
+            });
+            saveInventory();
+        }
+
+        function updateStock(id, change) {
+            const item = inventory.find(i => i.id === id);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity < 0) item.quantity = 0;
+                saveInventory();
+            }
+        }
+
+        function deleteItemInventory(id) {
+            if (confirm("¿Borrar este material del pañol?")) {
+                inventory = inventory.filter(i => i.id !== id);
+                saveInventory();
+            }
+        }
+
+        function saveInventory() {
+            localStorage.setItem('JCM_INVENTORY', JSON.stringify(inventory));
+            renderInventory();
+        }
+
+        // === LOGICA DE DIARIO Y CLIMA ===
+        let diary = JSON.parse(localStorage.getItem('JCM_DIARY')) || [];
+
+        // Inicializar fecha de hoy
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('diary-date');
+            if (dateInput) dateInput.value = today;
+            renderDiary();
+        });
+
+        async function fetchWeather() {
+            if (!navigator.geolocation) {
+                alert("Tu navegador no soporta geolocalización.");
+                return;
+            }
+
+            const btn = document.querySelector('button[onclick="fetchWeather()"]');
+            const originalText = btn.innerText;
+            btn.innerText = "⏳ Buscando...";
+
+            navigator.geolocation.getCurrentPosition(async (position) => {
+                const lat = position.coords.latitude;
+                const lon = position.coords.longitude;
+
+                try {
+                    // API Gratuita Open-Meteo
+                    const response = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`);
+                    const data = await response.json();
+                    const code = data.current_weather.weathercode;
+
+                    // Mapeo simple de códigos WMO a Emojis
+                    let weatherText = "☀️ Soleado";
+                    if (code > 3) weatherText = "⛅ Nublado";
+                    if (code > 50) weatherText = "🌧️ Lluvia";
+                    if (code > 90) weatherText = "⛈️ Tormenta";
+
+                    document.getElementById('diary-weather').value = weatherText;
+                    alert(`Clima detectado: ${weatherText}`);
+                } catch (error) {
+                    console.error(error);
+                    alert("No se pudo obtener el clima automáticamente.");
+                } finally {
+                    btn.innerText = originalText;
+                }
+            }, () => {
+                alert("Necesitamos permiso de ubicación para ver el clima.");
+                btn.innerText = originalText;
+            });
+        }
+
+        function addDiaryEntry() {
+            const date = document.getElementById('diary-date').value;
+            const weather = document.getElementById('diary-weather').value;
+            const note = document.getElementById('diary-note').value;
+
+            if (!note) return alert("Escribe una nota primero.");
+
+            diary.unshift({ // Agregar al principio
+                id: Date.now(),
+                date: date,
+                weather: weather,
+                note: note
+            });
+
+            saveDiary();
+            document.getElementById('diary-note').value = ""; // Limpiar
+        }
+
+        function deleteDiaryEntry(id) {
+            if (confirm("¿Borrar esta entrada?")) {
+                diary = diary.filter(e => e.id !== id);
+                saveDiary();
+            }
+        }
+
+        function saveDiary() {
+            localStorage.setItem('JCM_DIARY', JSON.stringify(diary));
+            renderDiary();
+        }
+
+        function renderDiary() {
+            const container = document.getElementById('diary-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (diary.length === 0) {
+                container.innerHTML = '<p style="color:#666; text-align:center;">No hay entradas en el diario.</p>';
+                return;
+            }
+
+            diary.forEach(entry => {
+                // Formato de fecha legible (DD/MM/AAAA)
+                const [year, month, day] = entry.date.split('-');
+                const formattedDate = `${day}/${month}/${year}`;
+
+                const card = document.createElement('div');
+                card.style.cssText = "background: #1e1e1e; border-left: 4px solid #fb923c; padding: 15px; border-radius: 0 12px 12px 0; position: relative;";
+
+                card.innerHTML = `
+               <button onclick="deleteDiaryEntry(${entry.id})" style="position:absolute; top:10px; right:10px; background:none; border:none; color:#666; cursor:pointer;">✕</button>
+               <div style="font-size:0.85rem; color:#888; margin-bottom:5px; display:flex; gap:10px;">
+                   <span>📅 ${formattedDate}</span>
+                   <span>${entry.weather}</span>
+               </div>
+               <div style="color:#fff; font-size:1rem; line-height:1.4;">${entry.note}</div>
+           `;
+                container.appendChild(card);
+            });
+        }
+        // === ELECTRICISTA AUTOMATICO (REPARACION DE LINKS) ===
+        function showView(viewId) {
+            // 1. Hide all
+            document.querySelectorAll('.view-container, .view-section').forEach(el => {
+                el.classList.add('hidden');
+                el.style.display = 'none';
+            });
+
+            // 2. Show target
+            const target = document.getElementById(viewId);
+            if (target) {
+                target.classList.remove('hidden');
+                // En vez de clavar 'block', lo dejamos vacio para que el CSS decida si es flex o block
+                target.style.display = '';
+            } else {
+                console.error("Vista no encontrada:", viewId);
+            }
+
+            // 3. Active Nav
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            // Find button that calls this view
+            const btn = document.querySelector(`button[onclick="showView('${viewId}')"]`);
+            if (btn) btn.classList.add('active');
+
+            // 4. Triggers
+            if (viewId === 'view-personal') renderWorkers();
+            if (viewId === 'view-inventory') renderInventory();
+            if (viewId === 'view-diary') renderDiary();
+            if (viewId === 'view-finance') renderFinanceView();
+            if (viewId === 'view-cronograma') renderCronograma();
+            if (viewId === 'view-orders') renderOrdersView();
+            if (viewId === 'view-gremios') renderContactsView();
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const fixes = {
+                'view-dinero': 'view-finance',
+                'view-finanzas': 'view-finance', // SAFETY FIX
+                'view-crono': 'view-cronograma'
+            };
+
+            for (const [oldId, newId] of Object.entries(fixes)) {
+                const section = document.getElementById(oldId);
+                if (section) {
+                    console.log(`🔌 Reconectando cable: ${oldId} -> ${newId}`);
+                    section.id = newId;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
